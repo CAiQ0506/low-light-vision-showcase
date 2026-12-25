@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202d26">
+  <meta name="description" content="机器视觉与图像处理综合设计 A。通过实际实验图交互查看低照度增强、显著性检测、GrabCut 分割与双目标合成。">
+  <title>低照度图像增强与显著目标合成</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#top" aria-label="图像实验室首页"><span class="viewfinder" aria-hidden="true"></span>图像实验室</a>
+      <nav aria-label="主要导航">
+        <a href="#process">处理流程</a>
+        <a href="#studies">对比实验</a>
+        <a href="#composition">合成画布</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="course">机器视觉与图像处理综合设计 A</p>
+          <h1 id="page-title">低照度图像增强<br>与显著目标合成</h1>
+          <p>从一张近乎全黑的照片中提取猫的轮廓，再把原尺寸主体和缩小副本放到同一张新画布。</p>
+          <div class="hero-actions">
+            <a class="action primary" href="#process">查看处理流程 <span aria-hidden="true">↓</span></a>
+            <a class="hero-link" href="#composition">查看合成方案</a>
+          </div>
+        </div>
+        <figure class="hero-visual">
+          <img src="./assets/apricot.webp" width="1600" height="933" alt="杏色背景的实际合成图，左侧是大猫，右侧是缩小的同一只猫" fetchpriority="high">
+          <figcaption><span class="image-dot"></span> 杏色背景合成 <span>1800 × 1050 px</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="metric-strip">
+      <dl class="shell top-metrics">
+        <div><dt>增强前平均灰度</dt><dd>11.54</dd></div>
+        <div><dt>增强后平均灰度</dt><dd>100.78</dd></div>
+        <div><dt>分割前景面积占比</dt><dd>25.78<span>%</span></dd></div>
+        <div><dt>默认副本缩放比例</dt><dd>52<span>%</span></dd></div>
+      </dl>
+    </div>
+    <section class="shell section" id="process" aria-labelledby="process-title">
+      <div class="section-intro">
+        <h2 id="process-title">从原图到透明前景</h2>
+        <p>拖动分界线比较同一位置的细节，再逐步查看显著性、掩膜和抠图结果。</p>
+      </div>
+      <div class="steps" id="stage-controls" role="group" aria-label="处理阶段"></div>
+      <div class="stage-body">
+        <div id="stage-visual">
+          <div class="compare" id="compare-frame">
+            <img src="./assets/enhanced.webp" width="942" height="1248" alt="增强后猫图">
+            <img class="before" src="./assets/original.webp" width="942" height="1248" alt="原始低亮度猫图">
+            <span class="compare-label left" aria-hidden="true">原图</span>
+            <span class="compare-label right" aria-hidden="true">增强后</span>
+            <span class="compare-line" aria-hidden="true"><span>↔</span></span>
+            <input id="compare-range" type="range" min="1" max="99" value="48" aria-label="原图和增强图分界线">
+          </div>
+          <button class="zoom-stage" id="stage-image-button" type="button" hidden aria-label="放大当前阶段结果">
+            <img id="stage-image" alt="" width="942" height="1248"><span aria-hidden="true">＋</span>
+          </button>
+        </div>
+        <div class="stage-copy" aria-live="polite">
+          <span class="stage-index" id="stage-index">01 / 05</span>
+          <h3 id="stage-title">低照度输入</h3>
+          <p id="stage-description">原图灰度集中在 1–32。通过分界线，可以观察曝光补偿如何让眼睛、耳朵和胸口纹理变得可见。</p>
+          <dl class="detail-list" id="stage-metrics"></dl>
+        </div>
+      </div>
+      <div class="evidence" aria-label="局部放大图">
+        <button class="evidence-item" type="button" data-detail="face-detail" data-title="同一面部区域的增强对照">
+          <img src="./assets/face-detail.webp" alt="" loading="lazy">
+          <span>放大观察增强后的面部细节 <b aria-hidden="true">＋</b></span>
+        </button>
+        <button class="evidence-item" type="button" data-detail="boundary-detail" data-title="轮廓、二值边缘与软 Alpha 对照">
+          <img src="./assets/boundary-detail.webp" alt="" loading="lazy">
+          <span>放大比较硬掩膜与羽化边缘 <b aria-hidden="true">＋</b></span>
+        </button>
+      </div>
+    </section>
+    <section class="study-section" id="studies" aria-labelledby="studies-title">
+      <div class="shell section">
+        <div class="section-intro">
+          <h2 id="studies-title">参数怎样改变结果</h2>
+          <p>固定指定输入图，比较增强策略、Gamma 指数和显著性阈值的实际运行结果。</p>
+        </div>
+        <div class="switches" id="study-controls" role="group" aria-label="选择对比实验"></div>
+        <div class="study-body">
+          <button class="study-figure" id="study-image-button" type="button" aria-label="放大对比实验图">
+            <img id="study-image" src="./assets/histograms.webp" alt="不同增强方法的灰度直方图" loading="lazy">
+            <span>放大图表 ＋</span>
+          </button>
+          <div class="study-text" aria-live="polite">
+            <h3 id="study-title">增强方法对比</h3>
+            <p id="study-description"></p>
+            <table class="study-table">
+              <caption class="sr-only" id="study-caption">增强方法的实测值</caption>
+              <thead id="study-head"></thead><tbody id="study-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="shell section composition-section" id="composition" aria-labelledby="composition-title">
+      <div class="section-intro">
+        <h2 id="composition-title">双目标合成画布</h2>
+        <p>切换背景和缩放方案，查看逐组生成的合成图、精确尺寸与放置坐标。</p>
+      </div>
+      <div class="composition-body">
+        <figure>
+          <button class="canvas-view" id="canvas-image-button" type="button" aria-label="放大合成图">
+            <img id="canvas-image" src="./assets/composite.webp" alt="默认浅青画布双目标合成图" loading="lazy">
+          </button>
+          <figcaption><span id="canvas-caption">默认合成</span><span>点击图像放大</span></figcaption>
+        </figure>
+        <div class="canvas-controls">
+          <fieldset><legend>同一画布的缩放对比</legend><div class="choices" id="scale-controls"></div></fieldset>
+          <fieldset><legend>其他背景与画布尺寸</legend><div class="choices" id="background-controls"></div></fieldset>
+          <dl class="detail-list" id="canvas-metrics" aria-live="polite"></dl>
+          <a class="action download" id="canvas-download" href="./assets/png/13_final_composite.png" download>下载当前原尺寸 PNG <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner"><p>图像实验室<span>机器视觉与图像处理综合设计 A</span></p><a href="#top">返回顶部 ↑</a></div>
+  </footer>
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <form method="dialog"><button class="close" value="close" aria-label="关闭图像预览">×</button></form>
+    <h2 id="lightbox-title">图像预览</h2>
+    <img id="lightbox-image" alt="">
+  </dialog>
+  <noscript><p class="shell">启用 JavaScript 可使用处理阶段、参数对比和合成画布切换。</p></noscript>
+</body>
+</html>
