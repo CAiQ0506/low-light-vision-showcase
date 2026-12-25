@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#202d26">
+  <meta name="theme-color" content="#fcf8f2">
   <meta name="description" content="机器视觉与图像处理综合设计 A。通过实际实验图交互查看低照度增强、显著性检测、GrabCut 分割与双目标合成。">
   <title>低照度图像增强与显著目标合成</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <script defer src="./data.js"></script>
-  <script defer src="./app.js"></script>
+  <script defer src="./app.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -28,15 +28,15 @@
         <div class="hero-copy">
           <p class="course">机器视觉与图像处理综合设计 A</p>
           <h1 id="page-title">低照度图像增强<br>与显著目标合成</h1>
-          <p>从一张近乎全黑的照片中提取猫的轮廓，再把原尺寸主体和缩小副本放到同一张新画布。</p>
+          <p>用一张低亮度猫图，演示图像增强、显著性检测、前景提取与合成。</p>
           <div class="hero-actions">
-            <a class="action primary" href="#process">查看处理流程 <span aria-hidden="true">↓</span></a>
+            <a class="action primary" href="#process">查看处理流程</a>
             <a class="hero-link" href="#composition">查看合成方案</a>
           </div>
         </div>
         <figure class="hero-visual">
           <img src="./assets/apricot.webp" width="1600" height="933" alt="杏色背景的实际合成图，左侧是大猫，右侧是缩小的同一只猫" fetchpriority="high">
-          <figcaption><span class="image-dot"></span> 杏色背景合成 <span>1800 × 1050 px</span></figcaption>
+          <figcaption>杏色背景合成 <span>1800 × 1050 px</span></figcaption>
         </figure>
       </div>
     </section>
@@ -69,7 +69,6 @@
           </button>
         </div>
         <div class="stage-copy" aria-live="polite">
-          <span class="stage-index" id="stage-index">01 / 05</span>
           <h3 id="stage-title">低照度输入</h3>
           <p id="stage-description">原图灰度集中在 1–32。通过分界线，可以观察曝光补偿如何让眼睛、耳朵和胸口纹理变得可见。</p>
           <dl class="detail-list" id="stage-metrics"></dl>

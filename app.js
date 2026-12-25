@@ -23,16 +23,15 @@
     }));
   }
 
-  function addChoices(container, options, onSelect, withThumb = false) {
+  function addChoices(container, options, onSelect, numbered = false) {
     return options.map((option, index) => {
       const button = make('button', '', 'choice');
       button.type = 'button';
       button.setAttribute('aria-pressed', 'false');
-      if (withThumb) {
-        const thumb = make('img');
-        thumb.src = img(option.image);
-        thumb.alt = '';
-        button.append(thumb, make('span', String(index + 1).padStart(2, '0'), 'step-no'));
+      if (numbered) {
+        const number = make('span', String(index + 1).padStart(2, '0'), 'step-no');
+        number.setAttribute('aria-hidden', 'true');
+        button.append(number);
       }
       button.append(make('span', option.label));
       button.addEventListener('click', () => onSelect(index));
@@ -67,7 +66,6 @@
     const item = stages[index];
     currentStage = index;
     select(stageButtons, index);
-    $('stage-index').textContent = `${String(index + 1).padStart(2, '0')} / 05`;
     $('stage-title').textContent = item.label;
     $('stage-description').textContent = item.description;
     $('compare-frame').hidden = index > 1;
