@@ -10,7 +10,7 @@
 
 ## 启动网页
 
-用有仓库访问权限的 GitHub 账号下载完整文件，或用 Git 克隆到本机。
+可直接下载仓库文件，或用 Git 克隆到本机。
 
 ```sh
 git clone https://github.com/CAiQ0506/low-light-vision-showcase.git
